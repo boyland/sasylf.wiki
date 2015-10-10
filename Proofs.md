@@ -8,15 +8,21 @@ The meta-syntax ( _stuff_ )? is used to express optional parts and ellipsis (...
 # Details #
 
 A derivation has the form:
+
   * _name_ : _judgment_  (`and` _name_ : _judgment_ ...)? `by` _justification_
+
 Alternately, the last derivation of a block may use the keyword `proof` to substitute for all that comes before the keyword `by`; it is implied that one is justifying the result that must be proved.
 
 In place of a derivation, one may use the syntax
+
   * `use inversion of` _rule\_name_ `on` _name_
+
 if the case analysis of _name_ has only one case (_rule\_name_) and that rule has no premises.  This derivation doesn't prove anything, but it performs any unification of variables presumed by the case.  This special form (new to SASyLF 1.2.3) is useful for inverting equality judgments which require absolute identity.  As of SASyLF 1.2.5, the rule could have premises; they are simply ignored.
 
 In place of a derivation, one may also use the syntax (new to SASyLF 1.2.6)
+
   * `use induction on` _name_
+
 which marks that induction will be on the given derivation/nonterminal without forcing an immediate case analysis.  It has been a long-standing annoyance that these were coupled.  Starting in SASyLF 1.3.1, instead of a name, one may use a comma-separated series of names for lexicographic induction.  Furthermore, one may use, in place of a name, a set of names (`{` _name_ `,` ... `}`) for unordered induction which means that some permutation of the names has every corresponding argument to the induction hypothesis staying the same or getting smaller, with at least one getting smaller.
 
 ## Justification ##
