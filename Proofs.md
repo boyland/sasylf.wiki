@@ -12,7 +12,8 @@ A derivation has the form:
 Alternately, the last derivation of a block may use the keyword `proof` to substitute for all that comes before the keyword `by`; it is implied that one is justifying the result that must be proved.
 
 In place of a derivation, one may use the syntax
-  * `use inversion of` _rule\_name_ `on` _name_if the case analysis of _name_ has only one case (_rule\_name_) and that rule has no premises.  This derivation doesn't prove anything, but it performs any unification of variables presumed by the case.  This special form (new to SASyLF 1.2.3) is useful for inverting equality judgments which require absolute identity.  As of SASyLF 1.2.5, the rule could have premises; they are simply ignored.
+  * `use inversion of` _rule\_name_ `on` _name_
+if the case analysis of _name_ has only one case (_rule\_name_) and that rule has no premises.  This derivation doesn't prove anything, but it performs any unification of variables presumed by the case.  This special form (new to SASyLF 1.2.3) is useful for inverting equality judgments which require absolute identity.  As of SASyLF 1.2.5, the rule could have premises; they are simply ignored.
 
 In place of a derivation, one may also use the syntax (new to SASyLF 1.2.6)
   * `use induction on` _name_
