@@ -137,13 +137,13 @@ If one needs to have multiple judgment outputs, one conjoins the outputs using `
 The body of the theorem is a proof (See [Proofs](Proofs)).
 In summary the format is as follows:
 
-> `theorem` _theorem-name_ `:`
->   ( `assumes` _cname_ )?
->   `forall` _name_ ( `assumes` _cname_ )?
->   `forall` _name_ `:` _judgment_
->    ...
->   `exists` _judgment_ (`and` _judgment_ ...) `.`
->   _proof_
+> `theorem` _theorem-name_ `:` <br>
+>   ( `assumes` _cname_ )? <br>
+>   `forall` _name_ ( `assumes` _cname_ )? <br>
+>   `forall` _name_ `:` _judgment_ <br>
+>    ... <br>
+>   `exists` _judgment_ (`and` _judgment_ ...) `.` <br>
+>   _proof_ <br>
 > `end theorem`
 
 Instead of the keyword `theorem`, one may use `lemma`.  SASyLF 1.2.4 and later distinguishes whether a theorem is declared as a theorem rather than a lemma, but they are used in the same way.
