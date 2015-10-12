@@ -13,6 +13,7 @@ A SASyLF file consists of the following parts:
   * Description of (abstract) syntax
   * Declaration of judgments and the rules for each.
   * Theorems
+
 Currently, there is no way to refer to elements declared in other files.  Starting in SASyLF 1.2.4, you can interleave judgments and theorems.
 
 ## Example ##
@@ -110,12 +111,16 @@ SASyLF uses "higher-order unification" to match rule cases against rules, but hi
 
 Since 1.1.0, SASyLF creates `and` judgments on demand, and since 1.3.1 `or` judgments are created in a similar way.  For example a theorem may have
 > `exists (n1 > 0 and n2 > 0) or (n1 == 0 and n2 == 0).`
+
 In both cases, if the judgments assume contexts, all the assumptions must be the same, and the contexts for the joined judgments must be the same.  Thus one **cannot** write
+
 > `exists Gamma |- t1 : T and Gamma, x:T |- t[x] : T`
+
 The `and` construct is not allowed at the outer level of a premise or a `forall` argument to a theorem; it would be simpler anyway to separate such a judgment into separate premises or arguments.
 
 If a derivation being proved is an `and` judgment, the derivation should be written as conjoined named derivations, as in:
-> `g1: n1 + n2 = n3 and g2: n3 + n4 = n7 by ...`
+> `g1: n1 + n2 = n3 and g2: n3 + n4 = n7 by` ...
+
 Then one can refer to each name individually.
 
 Disjunctions are treated more like normal judgments, except SASyLF provides a special case analysis form for them.
@@ -132,18 +137,14 @@ If one needs to have multiple judgment outputs, one conjoins the outputs using `
 The body of the theorem is a proof (See [Proofs](Proofs)).
 In summary the format is as follows:
 
-`theorem` <i>theorem-name</i> `:`
-> ( `assumes` <i>cname</i> )?
-
-> `forall` <i>name</i> ( `assumes` <i>cname</i> )?
-
-> `forall` <i>name</i> `:` <i>judgment</i>
-> > ...
-
-> `exists` <i>judgment</i> (`and` <i>judgment</i> ...) `.`
-
-> <i>proof</i>
-`end theorem`
+> `theorem` _theorem-name_ `:`
+>   ( `assumes` _cname_ )?
+>   `forall` _name_ ( `assumes` _cname_ )?
+>   `forall` _name_ `:` _judgment_
+>    ...
+>   `exists` _judgment_ (`and` _judgment_ ...) `.`
+>   _proof_
+> `end theorem`
 
 Instead of the keyword `theorem`, one may use `lemma`.  SASyLF 1.2.4 and later distinguishes whether a theorem is declared as a theorem rather than a lemma, but they are used in the same way.
 Along with rules, theorem names may include hyphens.
