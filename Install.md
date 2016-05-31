@@ -1,8 +1,7 @@
 # Installation #
 
 You can get SASyLF in one of two downloads: the whole zip file or just the Eclipse plugin.
-Both are available on the downloads page:
-https://sourceforge.net/projects/sasylf/files/Releases/
+Both are available on the releases page
   * `SASyLF-`_version_`.zip` This includes the source and the SASyLF JAR file (see below)
   * `org.sasylf_`_version_`.v`_date_`.jar` The Eclipse plugin JAR file
 
@@ -28,7 +27,7 @@ The zip file includes the following parts:
   * `README.TXT` Release notes
   * `SASyLF.jar` JAR file needed for command-line checking of proofs.
   * `sasylf` A shell script for Linux/MacOSX command-line checking of SASyLF files.
-  * `sasylf.bat` A WIndows script for the same purpose.
+  * `sasylf.bat` A Windows script for the same purpose.
   * `examples` A directory of example proofs written in SASyLF
   * `src` The complete source
   * other files / test cases / exercises
