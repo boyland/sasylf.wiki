@@ -15,7 +15,7 @@ Alternately, the last derivation of a block may use the keyword `proof` to subst
 
 In place of a derivation, one may use the syntax
 
-  * `use inversion of` [`rule`] _rule\_name_ `on` _name_
+  * `use inversion of` (`rule`)? _rule\_name_ `on` _name_
 
 if the case analysis of _name_ has only one case (_rule\_name_) and that rule has no premises.  This derivation doesn't prove anything, but it performs any unification of variables presumed by the case.  This special form (new to SASyLF 1.2.3) is useful for inverting equality judgments which require absolute identity.  As of SASyLF 1.2.5, the rule could have premises; they are simply ignored.
 
@@ -52,7 +52,7 @@ This section described each of the ways in which derivations can be justified:
 > > This form of justification can only be done at the top-level of a theorem,
 > > and there can only be one induction justification per theorem.
 
-  * `by inversion of` [`rule`] _rule-name_ `on` _name_
+  * `by inversion of` (`rule`)? _rule-name_ `on` _name_
 > > If a case analysis would need only one case and there is at least one premise,
 > > then it can be written as a justification of the premises (conjoined by `and` if there are
 > > more than one) using this form.<br>
