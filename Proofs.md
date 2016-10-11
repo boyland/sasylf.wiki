@@ -56,27 +56,27 @@ This section described each of the ways in which derivations can be justified:
 > > If a case analysis would need only one case and there is at least one premise,
 > > then it can be written as a justification of the premises (conjoined by `and` if there are
 > > more than one) using this form.<br>
-<blockquote>An older form of inversion may be used if one is interested in only a single premise<br>
-(even if multiple premises exist for the rule),<br>
-and this premise does not require the binding of new variables.  Then one<br>
+<blockquote>An older form of inversion may be used if one is interested in only a single premise
+(even if multiple premises exist for the rule),
+and this premise does not require the binding of new variables.  Then one
 can justify just this single premise by inversion.</blockquote></li></ul>
 
 <ul><li><code>by contradiction on</code> <i>name</i>
-<blockquote>(This syntax was added only in SASyLF 1.2.3)<br>
-If case analysis on <i>name</i> needs <b>no</b> cases, then<br>
+<blockquote>(This syntax was added in SASyLF 1.2.3)
+If case analysis on <i>name</i> needs <b>no</b> cases, then
 you can use this form of justification.<br>
 </blockquote></li><li><code>by rule</code> <i>rule-name</i> (<code>on</code> <i>name</i> <code>,</code> <i>name</i> ...)?<br>
-<blockquote>The derivation is justified by applying the given named rule to the previously proved derivations.<br>
+<blockquote>The derivation is justified by applying the given named rule to the previously proved derivations.
 The derivations must satisfy the rule's premises, in order.</blockquote></li></ul>
 
 <ul><li><code>by theorem</code> theorem-name (<code>on</code> <i>name</i> <code>,</code> <code>(</code><i>syntax</i><code>)</code> <code>,</code> ...)?<br>
-<blockquote>The derivation is proved by calling a theorem with the given inputs; judgment<br>
-inputs are provided using previously proved derivations, syntax inputs by giving<br>
-the syntax, which if more than a single term, must be parenthesized.<br>
-<br>
-If the theorem being called is the one being proved, or a mutually inductive theorem,<br>
-then the provided input for the induction variable must be a subderivation / subsyntax<br>
-of the input for this theorem.  If the mutually inductive theorem occurs earlier in the<br>
+<blockquote>The derivation is proved by calling a theorem with the given inputs; judgment
+inputs are provided using previously proved derivations, syntax inputs by giving
+the syntax, which if more than a single term, must be parenthesized.
+<p>
+If the theorem being called is the one being proved, or a mutually inductive theorem,
+then the provided input for the induction variable must be a subderivation / subsyntax
+of the input for this theorem.  If the mutually inductive theorem occurs earlier in the
 file, the inductive argument may be the same as the one for this theorem.</blockquote></li></ul>
 
   * `by induction hypothesis` (`on` ...)?
@@ -143,12 +143,12 @@ of the form:<br>
 
 Each premise and the result must be named, although the result is usually named <code>_</code> because there's no need to get a new name for the target derivation we are pattern matching.<br>
 <br>
-The case must have the most general instance of the rule whose result matches the target derivation.<br>
-If the rule result cannot be made to match the target, it is an error to have a case for the rule at all.<br>
-In the body of the proof, one can use the named premises to justify other derivations.<br>
-One may also assume the unification implied by the pattern match.  All uses inside the local proof of any derivation from outside the scope of the pattern match are localized through application of the required unification.<br>
+The case must have the most general instance of the rule whose result matches the target derivation.
+If the rule result cannot be made to match the target, it is an error to have a case for the rule at all.
+In the body of the proof, one can use the named premises to justify other derivations.
+One may also assume the unification implied by the pattern match.  All uses inside the local proof of any derivation from outside the scope of the pattern match are localized through application of the required unification.
 <br>
-If, because of pattern matching, only one case is possible, <i>inversion</i> (q.v.) may be a good option to use.<br>
+If, because of pattern matching, only one case is possible, <i>inversion</i> (q.v.) may be a good option to use.
 If <i>no</i> case applies at all, then the case analysis can be empty.  This allows us to justify any (type valid) judgment at all.<br>
 <br>
 <h4>Context Cases</h4>
@@ -179,5 +179,7 @@ Each case should prove the statement required by the context. The case analysis 
 <br>
 <h2>Last Derivation</h2>
 
-The last derivation of a block should be for the judgment being proved.  As a special case (since 1.3.1), if this is an empty disjunction (<code>contradiction</code>) it is accepted as a proof for anything.<br>
+The last derivation of a block should be for the judgment being proved.  As a special case (since 1.3.1), if this is an empty disjunction (<code>contradiction</code>) it is accepted as a proof for anything.
 This last judgment must be the empty disjunction, not a judgment that case analysis can show is uninhabited; for the latter case, you must continue to use a case analysis, for example <code>by contradiction on</code>.
+
+Starting in SASyLF 1.3.3, if the judgment being proved is an `or` judgment, the last derivation may prove one of the disjuncts instead, or even a disjunct with fewer elements all included in the judgment to be proved.  In this case the `proof by` syntax cannot be used since it would be claiming that the lest derivation was the desired disjunction.
