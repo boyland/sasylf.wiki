@@ -29,86 +29,105 @@ which marks that induction will be on the given derivation/nonterminal without f
 
 This section described each of the ways in which derivations can be justified:
   * `by unproved`
-> > This justification is accepted with a warning.  This justification is useful when
-> > writing a proof to outline steps before the proof is completed.
+
+    This justification is accepted with a warning.  This justification is useful when
+    writing a proof to outline steps before the proof is completed.
 
   * `by` _name_
-> > This proves the current derivation by referencing a previous derivation.  1.3.1 and later: If the derivation being proved is a disjunction (judgments `or`ed together), then the derivation named may be any one of the constituents.
+
+    This proves the current derivation by referencing a previous derivation.  1.3.1 and later: If the derivation being proved is a disjunction (judgments `or`ed together), then the derivation named may be any one of the constituents.
 
   * `by` _name_ `,` _name_ `,` ...
-> > This proves a conjunction derivation (an `and` judgment)
-> > by showing how each part was proved     earlier.
+
+    This proves a conjunction derivation (an `and` judgment)
+    by showing how each part was proved     earlier.
 
   * `by case analysis on` _name_ `:` _case1_ _case2_ ... `end case analysis`
-> > This justification is delegated to a case analysis on a _target_, an existing derivation or syntax term.
-> > Each case has a pattern that must match the target.
-> > Pattern matching is at a single level only.
-> > Each case has a block of derivations, the last of which must be the derivation
-> > being proved here (and which therefore may use the `proof` keyword).
+
+    This justification is delegated to a case analysis on a _target_, an existing derivation or syntax term.
+    Each case has a pattern that must match the target.
+    Pattern matching is at a single level only.
+    Each case has a block of derivations, the last of which must be the derivation
+    being proved here (and which therefore may use the `proof` keyword).
 
   * `by induction on` _name_ `:` _case1_ _case2_ ... `end induction`
-> > This justification is a case analysis that, at the same time, indicates the inductive
-> > term, judgment which must be an explicit input of the theorem.
-> > This form of justification can only be done at the top-level of a theorem,
-> > and there can only be one induction justification per theorem.
+
+    This justification is a case analysis that, at the same time, indicates the inductive
+    term, judgment which must be an explicit input of the theorem.
+    This form of justification can only be done at the top-level of a theorem,
+    and there can only be one induction justification per theorem.
 
   * `by inversion of` (`rule`)? _rule-name_ `on` _name_
-> > If a case analysis would need only one case and there is at least one premise,
-> > then it can be written as a justification of the premises (conjoined by `and` if there are
-> > more than one) using this form.<br>
-<blockquote>An older form of inversion may be used if one is interested in only a single premise
-(even if multiple premises exist for the rule),
-and this premise does not require the binding of new variables.  Then one
-can justify just this single premise by inversion.</blockquote></li></ul>
 
-<ul><li><code>by contradiction on</code> <i>name</i>
-<blockquote>(This syntax was added in SASyLF 1.2.3)
-If case analysis on <i>name</i> needs <b>no</b> cases, then
-you can use this form of justification.<br>
-</blockquote></li><li><code>by rule</code> <i>rule-name</i> (<code>on</code> <i>name</i> <code>,</code> <i>name</i> ...)?<br>
-<blockquote>The derivation is justified by applying the given named rule to the previously proved derivations.
-The derivations must satisfy the rule's premises, in order.</blockquote></li></ul>
+    If a case analysis would need only one case and there is at least one premise,
+    then it can be written as a justification of the premises (conjoined by `and` if there are
+    more than one) using this form.
 
-<ul><li><code>by theorem</code> theorem-name (<code>on</code> <i>name</i> <code>,</code> <code>(</code><i>syntax</i><code>)</code> <code>,</code> ...)?<br>
-<blockquote>The derivation is proved by calling a theorem with the given inputs; judgment
-inputs are provided using previously proved derivations, syntax inputs by giving
-the syntax, which if more than a single term, must be parenthesized.
-<p>
-If the theorem being called is the one being proved, or a mutually inductive theorem,
-then the provided input for the induction variable must be a subderivation / subsyntax
-of the input for this theorem.  If the mutually inductive theorem occurs earlier in the
-file, the inductive argument may be the same as the one for this theorem.</blockquote></li></ul>
+    An older form of inversion may be used if one is interested in only a single premise
+    (even if multiple premises exist for the rule),
+    and this premise does not require the binding of new variables.  Then one
+    can justify just this single premise by inversion.
+
+  * `by contradiction on` _name_
+
+    This syntax was added in SASyLF 1.2.3)
+    If case analysis on <i>name</i> needs <b>no</b> cases, then
+    you can use this form of justification.
+
+  * `by rule` _rule-name_ (`on` _name_ `,` _name_ ...)?
+
+    The derivation is justified by applying the given named rule to the previously proved derivations.
+    The derivations must satisfy the rule's premises, in order.
+
+  * `by theorem` _theorem-name_ (`on` _name_ | `(`_syntax_`)` `,` ...)?
+
+    The derivation is proved by calling a theorem with the given inputs; judgment
+    inputs are provided using previously proved derivations, syntax inputs by giving
+    the syntax, which if more than a single term, must be parenthesized.
+
+    If the theorem being called is the one being proved, or a mutually inductive theorem,
+    then the provided input for the induction variable must be a subderivation / subsyntax
+    of the input for this theorem.  If the mutually inductive theorem occurs earlier in the
+    file, the inductive argument may be the same as the one for this theorem.
 
   * `by induction hypothesis` (`on` ...)?
-> > This is an inductive (recursive) call to the theorem being proved.  Otherwise,
-> > it works the same as a theorem call (see previous).
+
+    This is an inductive (recursive) call to the theorem being proved.  Otherwise,
+    it works the same as a theorem call (see previous).
 
   * `by solve`
-> > This justification asks SASyLF to try to find a proof.  If it can, it prints the steps.
-> > Automatic solving is very limited.
+
+    This justification asks SASyLF to try to find a proof.  If it can, it prints the steps.
+    Automatic solving is very limited, buggy and basically deprecated.
 
 The following three justifications concern contexts and bindings:
   * `by weakening on` _name_
-> > This justification applies if the derivation can be proved from an existing derivation by adding additional variables/assumptions.  The names of variables must not change.
+
+    This justification applies if the derivation can be proved from an existing derivation by adding additional variables/assumptions.  The names of variables must not change.
 
   * `by exchange on` _name_
-> > This justification applies if the derivation can be proved from an existing derivation by reordering variable bindings and/or assumptions. The names of variables must not change. The new derivation must not move uses of a variable out of scope.
+
+    This justification applies if the derivation can be proved from an existing derivation by reordering variable bindings and/or assumptions. The names of variables must not change. The new derivation must not move uses of a variable out of scope.
 
   * `by substitution on`  _name_`,` _name_
-> > This justification applies if the derivation can be proved from an existing derivation (first argument) with an assumption supplied (second argument).  The assumption must be an instance of the special rule related to the binding being replaced.  It is not a syntax term to substitute for the bound variable.
+
+    This justification applies if the derivation can be proved from an existing derivation (first argument) with an assumption supplied (second argument).  The assumption must be an instance of the special rule related to the binding being replaced.  It is not a syntax term to substitute for the bound variable.
 
 
-> Substitution was given a cleaner semantics in 1.2.6/1.3.1. Assuming we have
-> > `d1:` _bindings_`, x : T,` _other bindings_ `|- t[x] : T'`<br>
-<blockquote><code>d2:</code> <i>bindings</i> <code>|- t2 : T</code>
-</blockquote><blockquote>then <code>substitution on d1, d2</code> will give us<br>
-<blockquote><i>bindings</i><code>,</code> <i>other bindings</i> <code>|- t[t2] : T'</code></blockquote></blockquote>
+    Substitution was given a cleaner semantics in 1.2.6/1.3.1. Assuming we have
 
-<blockquote>Substitution requires that the second argument be an instance of the judgment which has the special rule for the binding.  The <i>bindings</i> of the second derivation must appear in the same order at the start of the second derivation. Different than <code>weakening</code> or <code>exchange</code> above, the <i>bindings</i> in common <i>may</i> have different variable names.  This ability is important when performing contraction like operations:<br>
-<blockquote><code>d1 : Gamma, x1 : T, x : T |- t[x,x1] : T'</code><br>
-<code>d2 : Gamma, x : T |- x : T</code>
-</blockquote>yields<br>
-<blockquote><code>Gamma, x : T |- t[x,x] : T'</code></blockquote></blockquote>
+        d1: _bindings_, x : T, _other bindings_ |- t[x] : T'
+        d2: _bindings_ |- t2 : T
+
+    then `substitution on d1, d2` will give us
+
+        _bindings_, _other bindings_ |- t[t2] : T'
+
+    Substitution requires that the second argument be an instance of the judgment which has the special rule for the binding.  The <i>bindings</i> of the second derivation must appear in the same order at the start of the second derivation. Different than <code>weakening</code> or <code>exchange</code> above, the <i>bindings</i> in common <i>may</i> have different variable names.  This ability is important when performing contraction like operations:
+
+        d1 : Gamma, x1 : T, x : T |- t[x,x1] : T' by ...
+        d2 : Gamma, x : T |- x : T by ...
+        d3 : Gamma, x : T |- t[x,x] : T' by substitution on d1, d2
 
 <h2>Cases</h2>
 
