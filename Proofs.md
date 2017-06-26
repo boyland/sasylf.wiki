@@ -116,12 +116,16 @@ The following three justifications concern contexts and bindings:
 
     Substitution was given a cleaner semantics in 1.2.6/1.3.1. Assuming we have
 
-        d1: _bindings_, x : T, _other bindings_ |- t[x] : T'
-        d2: _bindings_ |- t2 : T
+    <pre>
+    <code>d1:</code> <i>bindings</i><code>, x : T, </code><i>other bindings</i><code> |- t[x] : T'</code>
+    <code>d2:</code> <i>bindings</i> <code>|- t2 : T</code>
+    </pre>
 
     then `substitution on d1, d2` will give us
 
-        _bindings_, _other bindings_ |- t[t2] : T'
+    <pre>
+    <i>bindings</i><code>,</code> <i>other bindings</i> <code>|- t[t2] : T'</code>
+    </pre>
 
     Substitution requires that the second argument be an instance of the judgment which has the special rule for the binding.  The <i>bindings</i> of the second derivation must appear in the same order at the start of the second derivation. Different than <code>weakening</code> or <code>exchange</code> above, the <i>bindings</i> in common <i>may</i> have different variable names.  This ability is important when performing contraction like operations:
 
@@ -135,67 +139,81 @@ There are three forms for cases: those for syntax, those for judgments, and thos
 <br>
 <h3>Syntax Case</h3>
 
-If the target of the case analysis is a syntax term (instance of a syntactic nonterminal), then (aside from variables) one must provide one case for each production for the nonterminal.  Each case takes the form<br>
-<br>
-<blockquote><code>case</code> <i>production</i> <code>is</code> <i>proof</i> <code>end case</code></blockquote>
+If the target of the case analysis is a syntax term (instance of a syntactic nonterminal), then (aside from variables) one must provide one case for each production for the nonterminal.  Each case takes the form
 
-All the variables in the production must be new, for example by adding a suffix such as <code>1</code> or <code>'</code>.<br>
-If the syntax term is bound in a non-empty context and a variable is one of the possibilities for the nonterminal, then one must provide a variable case that shows a possible binding for the variable in the context (using a new context):<br>
-<br>
-<blockquote><code>case</code> x <code>assumes</code> (Gamma', x:T) <code>is</code> <i>proof</i> <code>end case</code></blockquote>
+<pre>
+<code>case</code> <i>production</i> <code>is</code> 
+    <i>proof</i> 
+<code>end case</code>
+</pre>
 
-SASyLF currently does not support case analysis of terms using a variable, such as <code>t1[x]</code>.<br>
-<br>
+All the variables in the production must be new, for example by adding a suffix such as <code>1</code> or <code>'</code>.
+If the syntax term is bound in a non-empty context and a variable is one of the possibilities for the nonterminal, then one must provide a variable case that shows a possible binding for the variable in the context (using a new context):
+
+<pre>
+<code>case</code> x <code>assumes</code> (Gamma', x:T) <code>is</code> 
+   <i>proof</i> 
+<code>end case</code>
+</pre>
+
+SASyLF before 1.3.3 did not support case analysis of terms using a variable, such as <code>t1[x]</code>.
+
+
 <h3>Rule Case</h3>
 
 If target of a case analysis is an instance of a judgment, then each case must be a <i>rule case</i>
-of the form:<br>
-<br>
-<blockquote><code>case rule</code>
-<blockquote><i>name</i> <code>:</code> <i>premise</i><br>
-...<br>
-<code>----------------</code> <i>rule-name</i><br>
-<i>name</i> <code>:</code> <i>result</i>
-</blockquote><code>is</code>
-<blockquote><i>proof</i>
-</blockquote><code>end case</code></blockquote>
+of the form:
 
-Each premise and the result must be named, although the result is usually named <code>_</code> because there's no need to get a new name for the target derivation we are pattern matching.<br>
-<br>
-The case must have the most general instance of the rule whose result matches the target derivation.
+<pre>
+<code>case rule</code>
+    <i>name</i> <code>:</code> <i>premise</i>
+    ...
+    <code>----------------</code> <i>rule-name</i>
+    <i>name</i> <code>:</code> <i>result</i>
+<code>is</code>
+    <i>proof</i>
+<code>end case</code>
+</pre>
+
+Each premise and the result must be named, although the result is usually named <code>_</code> because there's no need to get a new name for the target derivation we are pattern matching.
+The case must be the most general instance of the rule whose result matches the target derivation.
 If the rule result cannot be made to match the target, it is an error to have a case for the rule at all.
 In the body of the proof, one can use the named premises to justify other derivations.
 One may also assume the unification implied by the pattern match.  All uses inside the local proof of any derivation from outside the scope of the pattern match are localized through application of the required unification.
-<br>
+
 If, because of pattern matching, only one case is possible, <i>inversion</i> (q.v.) may be a good option to use.
-If <i>no</i> case applies at all, then the case analysis can be empty.  This allows us to justify any (type valid) judgment at all.<br>
-<br>
+If <i>no</i> case applies at all, then the case analysis can be empty.  This allows us to justify any (type valid) judgment at all.  This situation enables the use of the `by contradiction on` _name_ justification.
+
 <h4>Context Cases</h4>
 
 <i>TODO</i>
 
 <h3>Disjunction Cases</h3>
 
-If the derivation being matched is a disjunction (using the <code>or</code> syntax of SASyLF 1.3.1 and later), then the case has the form<br>
-<br>
-<blockquote><code>case or</code> <i>name</i> <code>:</code> <i>premise</i> <code>is</code>
-<blockquote><i>proof</i>
-</blockquote><code>end case</code></blockquote>
+If the derivation being matched is a disjunction (using the <code>or</code> syntax of SASyLF 1.3.1 and later), then the case has the form
 
-A disjunction derivation is true if there is a derivation for one of the parts; the case handles this one.  To cover all cases, one must have a case for each part.<br>
-<br>
+<pre>
+<code>case or</code> <i>name</i> <code>:</code> <i>premise</i> <code>is</code>
+    <i>proof</i>
+<code>end case</code>
+</pre>
+
+A disjunction derivation is true if there is a derivation for one of the parts; the case handles this one.  To cover all cases, one must have a case for each part.
+
 <h2>Partial Case Analysis</h2>
 
-When writing a proof, one may wish to handle certain situations up-front in a partial case analysis.  Starting in SASyLF 1.3.1, one can write<br>
-<br>
-<blockquote><code>do case analysis on</code> <i>name</i>
-<blockquote><i>case1</i>
-<i>case2</i>
-...<br>
-</blockquote><code>end case analysis</code></blockquote>
+When writing a proof, one may wish to handle certain situations up-front in a partial case analysis.  Starting in SASyLF 1.3.1, one can write
 
-Each case should prove the statement required by the context. The case analysis need not be complete, and this form cannot be used as the last statement in a series precisely because it doesn't finish the proof.  But the cases that are handled here will not need to be handled later.  This can reduce a Cartesian product of cases to a more manageable number, as seen in the proof of cut elimination.<br>
-<br>
+<pre>
+<code>do case analysis on</code> <i>name</i>
+    <i>case1</i>
+    <i>case2</i>
+    ...
+<code>end case analysis</code>
+</pre>
+
+Each case should prove the statement required by the context. The case analysis need not be complete, and this form cannot be used as the last statement in a series precisely because it doesn't finish the proof.  But the cases that are handled here will not need to be handled later.  This can reduce a Cartesian product of cases to a more manageable number, as seen in the proof of cut elimination.
+
 <h2>Last Derivation</h2>
 
 The last derivation of a block should be for the judgment being proved.  As a special case (since 1.3.1), if this is an empty disjunction (<code>contradiction</code>) it is accepted as a proof for anything.
