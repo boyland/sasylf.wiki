@@ -133,11 +133,11 @@ The following three justifications concern contexts and bindings:
         d2 : Gamma, x : T |- x : T by ...
         d3 : Gamma, x : T |- t[x,x] : T' by substitution on d1, d2
 
-<h2>Cases</h2>
+## Cases ##
 
-There are three forms for cases: those for syntax, those for judgments, and those for disjunctions.<br>
-<br>
-<h3>Syntax Case</h3>
+There are three forms for cases: those for syntax, those for judgments, and those for disjunctions.
+
+### Syntax Case ###
 
 If the target of the case analysis is a syntax term (instance of a syntactic nonterminal), then (aside from variables) one must provide one case for each production for the nonterminal.  Each case takes the form
 
@@ -159,7 +159,7 @@ If the syntax term is bound in a non-empty context and a variable is one of the 
 SASyLF before 1.3.3 did not support case analysis of terms using a variable, such as <code>t1[x]</code>.
 
 
-<h3>Rule Case</h3>
+### Rule Case ###
 
 If target of a case analysis is an instance of a judgment, then each case must be a <i>rule case</i>
 of the form:
@@ -184,11 +184,11 @@ One may also assume the unification implied by the pattern match.  All uses insi
 If, because of pattern matching, only one case is possible, <i>inversion</i> (q.v.) may be a good option to use.
 If <i>no</i> case applies at all, then the case analysis can be empty.  This allows us to justify any (type valid) judgment at all.  This situation enables the use of the `by contradiction on` _name_ justification.
 
-<h4>Context Cases</h4>
+#### Context Cases ####
 
 <i>TODO</i>
 
-<h3>Disjunction Cases</h3>
+### Disjunction Cases ###
 
 If the derivation being matched is a disjunction (using the <code>or</code> syntax of SASyLF 1.3.1 and later), then the case has the form
 
@@ -200,7 +200,7 @@ If the derivation being matched is a disjunction (using the <code>or</code> synt
 
 A disjunction derivation is true if there is a derivation for one of the parts; the case handles this one.  To cover all cases, one must have a case for each part.
 
-<h2>Partial Case Analysis</h2>
+## Partial Case Analysis ##
 
 When writing a proof, one may wish to handle certain situations up-front in a partial case analysis.  Starting in SASyLF 1.3.1, one can write
 
@@ -214,7 +214,16 @@ When writing a proof, one may wish to handle certain situations up-front in a pa
 
 Each case should prove the statement required by the context. The case analysis need not be complete, and this form cannot be used as the last statement in a series precisely because it doesn't finish the proof.  But the cases that are handled here will not need to be handled later.  This can reduce a Cartesian product of cases to a more manageable number, as seen in the proof of cut elimination.
 
-<h2>Last Derivation</h2>
+## Explicit Rebinding ##
+
+A rule case or an inversion of a rule may imply a rebinding of a variable.
+For instance, using the typical definition of equality, if one has a derivation `d: n1 = n2` then when writing `use inversion of eq on d`, then `n1` and `n2` are bound to each other. As of SASyLF 1.3.5, one may explain this rebinding using a 'where' clause as in `where n1 := n2`.  The rebinding could be described in the opposite direction too in this instance.  In general 'where' clauses are written as follows:
+* `where` _v_ `:=` _syntax_
+ ( `and` _v_ `:=` _syntax_ )*
+
+SASyLF has an option (`--compwhere` on the command line, or in the SASyLF preferences of Eclipse) to make such explicit rebinding mandatory.
+
+## Last Derivation ##
 
 The last derivation of a block should be for the judgment being proved.  As a special case (since 1.3.1), if this is an empty disjunction (<code>contradiction</code>) it is accepted as a proof for anything.
 This last judgment must be the empty disjunction, not a judgment that case analysis can show is uninhabited; for the latter case, you must continue to use a case analysis, for example <code>by contradiction on</code>.
