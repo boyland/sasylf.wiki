@@ -18,7 +18,7 @@ for a comparison.  If you're just interested in SASyLF and maybe Java programmin
 Previously, through SASyLF 1.2.3, you would also need to install the "Graphical Editing Framework GEF SDK" plugin before using SASyLF.  Use the Help>Install New Software dialog, and use the "Juno - http://downloads.eclipse.org/releases/juno" site (or the equivalent for kepler, luna etc...).  The GEF is under category "Modeling".
 Starting with release 1.2.4, the SASyLF plugin no longer depends on GEF.
 
-The Eclipse plugin JAR file should be placed in the `dropins/` directory of your Eclipse installation.
+The Eclipse plugin JAR file should be placed in the `dropins/` directory of your Eclipse installation.  Apparently on MacOS, you must always start with a fresh installation of Eclipse; if you try to upgrade the JAR in the dropping folder, Eclipse will refuse to load the plugin ever again. (No, `-clean` doesn't help.)
 Then restart Eclipse.
 Once this is done, you can create files with extension `.slf` and SASyLF>Check Proofs
 to check proofs.  Proofs are also checked when the file is saved.
