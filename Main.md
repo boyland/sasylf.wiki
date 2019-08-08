@@ -90,6 +90,18 @@ Gamma ::= *
 ```
 Currently each variable must be bound by exactly one context.
 
+Starting in 1.4.0, there may be multiple syntax sections, and in each, the nonterminals may be declared in any order, but all mutually recursive nonterminals must be declared in the same section.  Furthermore, a nonterminal may give multiple names, e.g.
+```
+  m, n ::= 0
+        |  S n
+```
+Then any variable starting `m` or `n` (with numbers or primes following) is of this type; there is no distinction made.  SASyLF 1.4.0 also added syntactic sugar productions, in which new syntax is defined in terms of existing syntax.  Syntactic sugar uses `:=` rather than `::=` to show that it doesn't declare a new syntactic type. For example:
+```
+  1   := S 0
+  ^ n := S n
+```
+The first declaration permits `1` to be used as a shorthand for `S 0`.  The second permits `^` to be used where `S` is expected.
+
 ## Judgments ##
 
 Each judgment is declared with a name, used internally and for identification, but otherwise unimportant and a syntax production.  If a judgment includes a context nonterminal, it must additionally be declared that is `assumes` the nonterminal.  Currently judgments can only assume a single context nonterminal.
