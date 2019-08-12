@@ -13,8 +13,9 @@ A SASyLF file consists of the following parts:
   * Description of (abstract) syntax
   * Declaration of judgments and the rules for each.
   * Theorems
+  * Module renamings (as of 1.4.1)
 
-Currently, there is no way to refer to elements declared in other files.  Starting in SASyLF 1.2.4, you can interleave judgments and theorems.
+Until SASyLF 1.4.1, there was no way to refer to elements declared in other files.  Starting in SASyLF 1.2.4, you can interleave judgments and theorems, and all ordering restrictions are gone as of SASyLF 1.4.1.
 
 ## Example ##
 
@@ -66,6 +67,8 @@ Starting in 1.3.0, if a proof file is in a project with SASyLF "nature", or if o
 
 If the proof file is directly in the base directory, then no package declaration should be used, again as with Java.
 
+Only proof files in non-empty packages can be used by other proof files using the new (as of SASyLF 1.4.1) module system.
+
 
 ## Terminals ##
 
@@ -102,6 +105,13 @@ Then any variable starting `m` or `n` (with numbers or primes following) is of t
 ```
 The first declaration permits `1` to be used as a shorthand for `S 0`.  The second permits `^` to be used where `S` is expected.
 
+Starting in SASyLF 1.4.1, if one wishes to use syntax declared in another module, one must declare a local renaming, as in
+```
+syntax
+   N = org.sasylf.util.Natural.n ::= 0 | S N
+```
+If one has a local renaming of the module as well, this can be used rather than the (long) full module name.  The syntax productions must be in the same order as in the module it is taken from and have the same "shape" but the terminals may be changed.  The productions can be omitted in which case the syntax is opaque and cannot be case analyzed over.
+
 ## Judgments ##
 
 Each judgment is declared with a name, used internally and for identification, but otherwise unimportant and a syntax production.  If a judgment includes a context nonterminal, it must additionally be declared that is `assumes` the nonterminal.  Currently judgments can only assume a single context nonterminal.
@@ -118,6 +128,12 @@ Judgments and syntax are parsed using a GLR parser that finds all legal parses; 
 Every binding of a variable in a context should be associated with exactly one rule which has no premises and in which the conclusion has one instance of the context binding production and one additional instance of the variable.  Every non-terminal that occurs in the context binding must occur elsewhere in the conclusion, and every non-terminal that occurs elsewhere in the conclusion must occur also in the context binding.
 
 SASyLF uses "higher-order unification" to match rule cases against rules, but higher-order unification is undecidable in general, and thus occasionally SASyLF will report a "unification incomplete" error.  This possibility becomes a near certainty if the rule has terms of the form `T1[T2]` (a term `T1` with a hole in it filled by `T2`) where `T2` has no other occurrence in the rule.  SASyLF will issue a warning on the rule declaration in such situations.
+
+Starting in SASyLF 1.4.1, one can declare a local renaming of a judgment in another module:
+```
+judgment myplus = org.sasylf.util.Natural.plus : N ADD N EQUALS N
+```
+The syntax of the judgment must use local nonterminals (that rename the module's nonterminals) and may use arbitrary terminals.
 
 ### And/Or Judgments ###
 
@@ -165,3 +181,12 @@ One may declare theorems (or lemmas) as mutually inductive by joining them with 
 If a mutually inductive theorem does not explicitly give its induction variable (as explained in the [Proofs](Proofs)
 page), the first argument is assumed to be the inductive argument.
 See [Proofs](Proofs) for details in how proofs are written.
+
+## Modules ##
+
+As of SASyLF 1.4.1, modules may be locally renamed:
+```
+module nat = org.sasylf.util.Natural
+```
+The (presumably shorter) name can be used instead of the fully qualified name later in the file.
+Module parameters are unsupported.
