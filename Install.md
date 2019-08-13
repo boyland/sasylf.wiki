@@ -1,8 +1,6 @@
 # Installation #
 
-You can get SASyLF in one of two downloads: the whole zip file or just the Eclipse plugin.
-Both are available on the releases page
-  * `SASyLF-`_version_`.zip` This includes the source and the SASyLF JAR file (see below)
+You can get SASyLF from the release page as the Eclipse plugin.
   * `org.sasylf_`_version_`.v`_date_`.jar` The Eclipse plugin JAR file
 
 You may also get the project directly from github to get the latest bleeding edge version.
@@ -23,15 +21,15 @@ Then restart Eclipse.
 Once this is done, you can create files with extension `.slf` and SASyLF>Check Proofs
 to check proofs.  Proofs are also checked when the file is saved.
 
-The zip file includes the following parts:
+The GitHub project includes the following parts:
+  * `Makefile` Making JAR files
   * `README.TXT` Release notes
-  * `SASyLF.jar` JAR file needed for command-line checking of proofs.
   * `sasylf` A shell script for Linux/MacOSX command-line checking of SASyLF files.
   * `sasylf.bat` A Windows script for the same purpose.
   * `examples` A directory of example proofs written in SASyLF
   * `src` The complete source
   * other files / test cases / exercises
 
-The JAR files are all that are needed to run SASyLF.  Indeed the Eclipse plugin JAR includes the capabilities of `SASyLF.jar` and so you only need that JAR file (but it is larger).
+You can use the `Makefile` to make `SASyLF.jar` which can be run on the command line. The scripts use this JAR file.  But the Eclipse plugin JAR also includes the capabilities of `SASyLF.jar` and so you only need that JAR file (but it is larger).  You can run using `java -jar org.sasylf.*.jar --help`
 
 See `README.TXT` for more information.
