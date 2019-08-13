@@ -77,7 +77,7 @@ This section described each of the ways in which derivations can be justified:
   * `by rule` _rule-name_ (`on` _name_ `,` _name_ ...)?
 
     The derivation is justified by applying the given named rule to the previously proved derivations.
-    The derivations must satisfy the rule's premises, in order.
+    The derivations must satisfy the rule's premises, in order.  If the rule comes from another module, the rule-name must be qualified with the module name: _module-name_`.`_rule-name_
 
   * `by theorem` _theorem-name_ (`on` _name_ | `(`_syntax_`)` `,` ...)?
 
@@ -89,6 +89,8 @@ This section described each of the ways in which derivations can be justified:
     then the provided input for the induction variable must be a subderivation / subsyntax
     of the input for this theorem.  If the mutually inductive theorem occurs earlier in the
     file, the inductive argument may be the same as the one for this theorem.
+
+    If the theorem is in another module, then the name must be qualified with the module.
 
   * `by induction hypothesis` (`on` ...)?
 
@@ -177,7 +179,8 @@ of the form:
 
 Each premise and the result must be named, although the result is usually named <code>_</code> because there's no need to get a new name for the target derivation we are pattern matching.
 The case must be the most general instance of the rule whose result matches the target derivation.
-If the rule result cannot be made to match the target, it is an error to have a case for the rule at all.
+If the rule result cannot be made to match the target, it is an error to have a case for the rule at all.  The rule-name should *not* be qualified, even if it comes from another module.
+
 In the body of the proof, one can use the named premises to justify other derivations.
 One may also assume the unification implied by the pattern match.  All uses inside the local proof of any derivation from outside the scope of the pattern match are localized through application of the required unification.
 
