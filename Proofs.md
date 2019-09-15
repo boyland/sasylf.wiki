@@ -70,7 +70,7 @@ This section described each of the ways in which derivations can be justified:
 
   * `by contradiction on` _name_
 
-    This syntax was added in SASyLF 1.2.3)
+    (This syntax was added in SASyLF 1.2.3)
     If case analysis on <i>name</i> needs <b>no</b> cases, then
     you can use this form of justification.
 
