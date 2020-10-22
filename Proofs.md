@@ -68,6 +68,9 @@ This section described each of the ways in which derivations can be justified:
     and this premise does not require the binding of new variables.  Then one
     can justify just this single premise by inversion.
 
+    As of 1.5.0, one can invert an 'or' clause with only one remaining option
+    (presumably after a `do case analysis`) by using `by inversion of or on` _name_
+
   * `by contradiction on` _name_
 
     (This syntax was added in SASyLF 1.2.3)
