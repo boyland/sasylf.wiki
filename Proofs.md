@@ -11,6 +11,8 @@ A derivation has the form:
 
   * _name_ : _judgment_  (`and` _name_ : _judgment_ ...)? `by` _justification_
 
+Multiple derivations conjoined with `and` are used if the justification proves a conjunction.  It will not work to write _name_ `:` _judgment1_ `and` _judgment2_ `by` ...; each conjunct needs its own name.
+
 Alternately, the last derivation of a block may use the keyword `proof` to substitute for all that comes before the keyword `by`; it is implied that one is justifying the result that must be proved.
 
 In place of a derivation, one may use the syntax
