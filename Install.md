@@ -22,14 +22,13 @@ Once this is done, you can create files with extension `.slf` and SASyLF>Check P
 to check proofs.  Proofs are also checked when the file is saved.
 
 The GitHub project includes the following parts:
-  * `Makefile` Making JAR files
-  * `README.TXT` Release notes
+  * `README.md` Release notes
+  * `Makefile` Target for developers
   * `sasylf` A shell script for Linux/MacOSX command-line checking of SASyLF files.
   * `sasylf.bat` A Windows script for the same purpose.
+  * `sasylf.local` A script to run SASyLF out of the build-tree (not from a JAR).
   * `examples` A directory of example proofs written in SASyLF
   * `src` The complete source
   * other files / test cases / exercises
 
 You can use the `Makefile` to make `SASyLF.jar` which can be run on the command line. The scripts use this JAR file.  But the Eclipse plugin JAR also includes the capabilities of `SASyLF.jar` and so you only need that JAR file (but it is larger).  You can run using `java -jar org.sasylf.*.jar --help`
-
-See `README.TXT` for more information.
