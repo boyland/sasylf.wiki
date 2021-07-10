@@ -19,7 +19,7 @@ In place of a derivation, one may use the syntax
 
   * `use inversion of` (`rule`)? _rule\_name_ `on` _name_
 
-if the case analysis of _name_ has only one case (_rule\_name_) and that rule has no premises.  This derivation doesn't prove anything, but it performs any unification of variables presumed by the case.  This special form (new to SASyLF 1.2.3) is useful for inverting equality judgments which require absolute identity.  As of SASyLF 1.2.5, the rule could have premises; they are simply ignored.
+if the case analysis of _name_ has only one case (_rule\_name_) and that rule has no premises.  This derivation doesn't prove anything, but it performs any unification of variables presumed by the case.  This special form (new to SASyLF 1.2.3) is useful for inverting equality judgments which require absolute identity.  As of SASyLF 1.2.5, the rule could have premises; they are simply ignored. As of SASyLF 1.5.0, the `of rule `_rule\_name_ part can be omitted altogether, and one can invert a single case syntax as well, with the names of any new subparts given in a `where` clause.
 
 In place of a derivation, one may also use the syntax (new to SASyLF 1.2.6)
 
