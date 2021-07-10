@@ -32,7 +32,7 @@ When writing a proof, one often doesn't remember the precise name and arguments 
 
 ## Command Line
 
-You will need a Java distribution, preferably Java 8, but later versions are likelyt o work as well.  You will also need a JAR file, either from SASyLF's release page or built yourself.  The Eclipse plugin file works fine.  Then you run the proof checker from the JAR as in
+You will need a Java distribution, preferably Java 8, but later versions are likely to work as well.  You will also need a JAR file, either from SASyLF's release page or built yourself.  The Eclipse plugin file works fine.  Then you run the proof checker from the JAR as in
 > `java -jar` _filename_`.jar` _options_ _path/to/filename_`.slf`
 The following options are supported:
 * `--help` Print out full list of options
