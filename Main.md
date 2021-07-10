@@ -59,7 +59,7 @@ end lemma
 
 ## Comments ##
 
-SASyLF files support both kinds of C++ comments: line comments starting with `//` and comments starting `/*` and ending with `*/`.  Sometimes a linebreak is semantically meaningful, in which case it is important to know that both kinds of comments swallow linebreaks.
+SASyLF files support both kinds of C++ comments: line comments starting with `//` and comments starting `/*` and ending with `*/`.  Sometimes a linebreak is semantically meaningful, in which case it is important to know that only `/* ... */` comments swallow linebreaks.
 
 ## Packages ##
 
