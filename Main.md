@@ -13,9 +13,9 @@ A SASyLF file consists of the following parts:
   * Description of (abstract) syntax
   * Declaration of judgments and the rules for each.
   * Theorems
-  * Module renamings (as of 1.4.1)
+  * Module renamings (as of 1.5.0)
 
-Until SASyLF 1.4.1, there was no way to refer to elements declared in other files.  Starting in SASyLF 1.2.4, you can interleave judgments and theorems, and all ordering restrictions are gone as of SASyLF 1.4.1.
+Until SASyLF 1.5.0, there was no way to refer to elements declared in other files.  Starting in SASyLF 1.2.4, you can interleave judgments and theorems, and all ordering restrictions are gone as of SASyLF 1.4.1.
 
 ## Example ##
 
@@ -67,7 +67,7 @@ Starting in 1.3.0, if a proof file is in a project with SASyLF "nature", or if o
 
 If the proof file is directly in the base directory, then no package declaration should be used, again as with Java.
 
-Only proof files in non-empty packages can be used by other proof files using the new (as of SASyLF 1.4.1) module system.
+Only proof files in non-empty packages can be used by other proof files using the new (as of SASyLF 1.5.0) module system.
 
 
 ## Terminals ##
@@ -100,12 +100,12 @@ Starting in 1.4.0, there may be multiple syntax sections, and in each, the nonte
 ```
 Then any variable starting `m` or `n` (with numbers or primes following) is of this type; there is no distinction made.  SASyLF 1.4.0 also added syntactic sugar productions, in which new syntax is defined in terms of existing syntax.  Syntactic sugar uses `:=` rather than `::=` to show that it doesn't declare a new syntactic type. For example:
 ```
-  1   := S 0
-  ^ n := S n
+  1     := S 0
+  (^ n) := S n
 ```
 The first declaration permits `1` to be used as a shorthand for `S 0`.  The second permits `^` to be used where `S` is expected.
 
-Starting in SASyLF 1.4.1, if one wishes to use syntax declared in another module, one must declare a local renaming, as in
+Starting in SASyLF 1.5.0, if one wishes to use syntax declared in another module, one may declare a local renaming, as in
 ```
 syntax
    N = org.sasylf.util.Natural.n ::= 0 | S N
@@ -129,7 +129,7 @@ Every binding of a variable in a context should be associated with exactly one r
 
 SASyLF uses "higher-order unification" to match rule cases against rules, but higher-order unification is undecidable in general, and thus occasionally SASyLF will report a "unification incomplete" error.  This possibility becomes a near certainty if the rule has terms of the form `T1[T2]` (a term `T1` with a hole in it filled by `T2`) where `T2` has no other occurrence in the rule.  SASyLF will issue a warning on the rule declaration in such situations.
 
-Starting in SASyLF 1.4.1, one can declare a local renaming of a judgment in another module:
+Starting in SASyLF 1.5.0, one can declare a local renaming of a judgment in another module:
 ```
 judgment myplus = org.sasylf.util.Natural.plus : N ADD N EQUALS N
 ```
@@ -140,7 +140,11 @@ The syntax of the judgment must use local nonterminals (that rename the module's
 Since 1.1.0, SASyLF creates `and` judgments on demand, and since 1.3.1 `or` judgments are created in a similar way.  For example a theorem may have
 > `exists (n1 > 0 and n2 > 0) or (n1 == 0 and n2 == 0).`
 
-In both cases, if the judgments assume contexts, all the assumptions must be the same, and the contexts for the joined judgments must be the same.  Thus one **cannot** write
+In both cases, if the judgments assume contexts, all the assumptions must be the same, and the contexts for the joined judgments must have the same prefix.  Thus one **cannot** write
+
+> `exists Gamma |- t1 : T and *, x:T |- t[x] : T`
+
+Before SASyLF 1.5.0, having the same prefix was not enough, the contexts had to be identical, but this restriction was lifted in SASyLF 1.5.0 so that one **can** now write:
 
 > `exists Gamma |- t1 : T and Gamma, x:T |- t[x] : T`
 
@@ -175,7 +179,7 @@ In summary the format is as follows:
 > `end theorem`
 
 Instead of the keyword `theorem`, one may use `lemma`.  SASyLF 1.2.4 and later distinguishes whether a theorem is declared as a theorem rather than a lemma, but they are used in the same way.
-Along with rules, theorem names may include hyphens.
+Along with rules, theorem names may include hyphens.  As of SASyLF 1.5.0, the final `.` at the end of the `exists` section may be omitted, and theorem names may include any of the symbols `+ - * /` in the name, but not in combinations that have other meanings, such as `*/`.
 
 One may declare theorems (or lemmas) as mutually inductive by joining them with the `and` keyword.
 If a mutually inductive theorem does not explicitly give its induction variable (as explained in the [Proofs](Proofs)
@@ -184,7 +188,7 @@ See [Proofs](Proofs) for details in how proofs are written.
 
 ## Modules ##
 
-As of SASyLF 1.4.1, modules may be locally renamed:
+As of SASyLF 1.5.0, modules may be locally renamed:
 ```
 module nat = org.sasylf.util.Natural
 ```
