@@ -1,6 +1,6 @@
 # Installation #
 
-To use the VSCode IDE plugin, first make sure a java runtime is installed in your system.  Then type SASyLF in the Extensions:Marketplace search box and install the [extension](https://marketplace.visualstudio.com/items?itemName=sasylf.SASyLF).  
+To use the VSCode IDE plugin, first make sure a Java runtime is installed in your system.  Then type SASyLF in the Extensions:Marketplace search box and install the [extension](https://marketplace.visualstudio.com/items?itemName=sasylf.SASyLF).  
 
 You can get SASyLF from the release page as the Eclipse plugin.
   * `org.sasylf_`_version_`.v`_date_`.jar` The Eclipse plugin JAR file
